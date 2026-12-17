@@ -351,20 +351,21 @@
     <audio id="player" preload="metadata"></audio>
 
     <script>
-      const BASE_URL = "https://adventureislandesl.b-cdn.net/Ai5 Listening/";
+      const BASE_URL = "https://adventureislandesl.b-cdn.net/";
+      const FOLDER = "AI6 Listening";
 
-      // track id (in the address) -> title and file name (without .mp3)
+      // track id (in the address) -> title on screen and file name (without .mp3)
       const TRACKS = {
-        "page-25": "Page 25",
-        "test-1": "Test 1",
-        "test-2": "Test 2",
+        "page-25": { title: "Page 25", file: "Page 25" },
+        "test-1": { title: "Test 1", file: "Adventure Island 5 Test 1" },
+        "test-2": { title: "Test 2", file: "Adventure Island 5 Test 2" },
       };
 
       const trackId = new URLSearchParams(location.search).get("track");
       if (!Object.prototype.hasOwnProperty.call(TRACKS, trackId)) {
         location.replace("listening5.html");
       }
-      const trackName = TRACKS[trackId] || "";
+      const track = TRACKS[trackId] || { title: "", file: "" };
 
       const player = document.getElementById("player");
       const seek = document.getElementById("seek");
@@ -375,11 +376,9 @@
       const statusEl = document.getElementById("status");
       let isSeeking = false;
 
-      document.getElementById("title").textContent = trackName;
-      document.title = `${trackName} – Adventure Island 5`;
-      const AUDIO_VERSION = 2;
-      player.src =
-        encodeURI(`${BASE_URL}${trackName}.mp3`) + `?v=${AUDIO_VERSION}`;
+      document.getElementById("title").textContent = track.title;
+      document.title = `${track.title} – Adventure Island 6`;
+      player.src = `${BASE_URL}${encodeURIComponent(FOLDER)}/${encodeURIComponent(track.file)}.mp3`;
 
       function fmt(t) {
         if (!isFinite(t)) return "0:00";
