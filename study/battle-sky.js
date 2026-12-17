@@ -1,5 +1,5 @@
 /* ============================================================
-   battle-sky.js  -  shared study + boss-battle engine (Adventure Island 5, sky theme)
+   battle-sky.js  -  shared study + boss-battle engine (Adventure Island 6, sky theme)
    Used by every Adventure Island unit page.
    Each unitN.html only supplies its own data via Battle.start({...}).
    Needs: battle-sky.css, review.js (same folder as the unit pages)
