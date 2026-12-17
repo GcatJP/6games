@@ -377,7 +377,9 @@
 
       document.getElementById("title").textContent = trackName;
       document.title = `${trackName} – Adventure Island 5`;
-      player.src = encodeURI(`${BASE_URL}${trackName}.mp3`);
+      const AUDIO_VERSION = 2;
+      player.src =
+        encodeURI(`${BASE_URL}${trackName}.mp3`) + `?v=${AUDIO_VERSION}`;
 
       function fmt(t) {
         if (!isFinite(t)) return "0:00";
